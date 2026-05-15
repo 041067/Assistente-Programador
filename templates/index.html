@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistente Programador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Assistente Programador</h1>
+            <p>Analise automática de código com IA generativa</p>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <h2>Enviar Arquivo de Código</h2>
+                <form action="/upload" method="post" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="file">Selecione um arquivo de código:</label>
+                        <input type="file" id="file" name="file" accept=".py,.js,.java,.cpp,.c,.html,.css,.php,.rb,.go,.rs,.ts" required>
+                    </div>
+                    <button type="submit" class="btn">Analisar Código</button>
+                </form>
+            </section>
+
+            {% if error %}
+            <section class="error-section">
+                <h2>Erro</h2>
+                <p class="error">{{ error }}</p>
+            </section>
+            {% endif %}
+
+            {% if analysis %}
+            <section class="result-section">
+                <h2>Documentação Gerada para {{ filename }}</h2>
+                <div class="analysis-result">
+                    <pre>{{ analysis }}</pre>
+                </div>
+            </section>
+            {% endif %}
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Assistente Programador. Desenvolvido com Flask e Gemini AI.</p>
+        </footer>
+    </div>
+</body>
+</html>
